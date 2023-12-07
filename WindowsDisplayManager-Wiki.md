@@ -5,7 +5,11 @@ It provides the ability to lookup and modify the resolution, refresh rate, and H
 
 Additionally, it can report more detailed display information such as potential display source options, recommended resolution, color info, connection types, and more.
 
-See the examples for how to get started quickly.
+# Installation
+```powershell
+Install-Module -Name WindowsDisplayManager
+```
+See the PowerShell Gallery module listing [here](https://www.powershellgallery.com/packages/WindowsDisplayManager) for more information.
 
 # Examples
 Update the resolution to 4k@120Hz and enable HDR for the primary display. Print the result of the updates to console.
