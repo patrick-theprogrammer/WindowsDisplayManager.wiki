@@ -36,9 +36,9 @@ Write-Host "Updates Successful?: $( WindowsDisplayManager\UpdateDisplaysFromFile
 ```
 
 # How It Works
-At the core of WindowsDisplayManager is the `Display` PowerShell class, which represents a display source (one possible video "channel" of potential output) potential mapped to a potential display target (ie a monitor or other connected graphics output device).
+At the core of WindowsDisplayManager is the `Display` PowerShell class, which represents a display source (ie one possible "channel" of video output from a graphics adapter) potentially mapped to a display target (ie a monitor or other connected graphics output device).
 
-The `Display` class interacts with Windows via several win32 C++ APIs (specifically DisplayConfig [CCD APIs](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/ccd-apis), and the more legacy DisplaySettings/DisplayDevices [GDI APIs](https://learn.microsoft.com/en-us/windows/win32/api/_gdi/)), passing first through it's own minimal C# interoperability classes which allow PowerShell to interface with those APIs. Outside of source and target identifiers, class attributes are fetched real time via these means with each call to get them.
+The `Display` class interacts with Windows via several Win32 C++ APIs (specifically DisplayConfig [CCD APIs](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/ccd-apis), and the more legacy DisplaySettings/DisplayDevices [GDI APIs](https://learn.microsoft.com/en-us/windows/win32/api/_gdi/)), passing first through WindowsDisplayManager's C# interoperability classes which allow PowerShell to interface with those APIs. Outside of source and target identifiers, class attributes are fetched real time via these means with each call to get them. To capture a snapshot of display attributes at any point in time, simply cast the `Display` object to a `PSCustomObject` with `[PSCustomObject]$oneOfYourDisplays`.
 
 The main module file contains the logic for looking up and fetching such display objects, and the logic for multiple monitor operations such as setting primary (other multi monitor locations relative to one another have to be shuffled) or bulk loading a set of monitor settings.
 
