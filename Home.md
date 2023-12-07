@@ -157,43 +157,74 @@ Target: Output target (eg monitor) that the display source is outputting to, als
     ConnectionType: Output technology type for the connection (eg HDMI, Displayport, etc)
 ```
 ### Methods
+#### Equals
+Whether this display is the same (per source and target identifiers) as another
 ```yaml
-Equals: Whether this display is the same (per source and target identifiers) as another
     Args: [Display]display The display to compare this display to
     Returns: [boolean] Whether this display is the same as the supplied display
-ToTableString: Formats the display as a neat table string, particularly useful for logging
+```
+#### ToTableString
+Formats the display as a neat table string, particularly useful for logging
+```yaml
     Args: None
     Returns: [string] Output table formatted string
-ToJsonString: Formats the display as a string in json format, useful for writing to file
+```
+#### ToJsonString
+Formats the display as a string in json format, useful for writing to file
+```yaml
     Args: None
     Returns: [string] Output json formatted string
-Disable: Disables this display, ie disconnects it from its target. Note this won't automatically update target id information
+```
+#### Disable
+Disables this display, ie disconnects it from its target. Note this won't automatically update target id information
+```yaml
     Args: None
     Returns: [boolean] True if successful or not applicable, False if an error occurred during the update
-Enable: Reenables this display, ie reconnects it to it's target
+```
+#### Enable
+Reenables this display, ie reconnects it to it's target
+```yaml
     Args: None (assumes the monitor has a saved target id to use as a destination ie it was enabled when it was fetched)
     Returns: [boolean] True if successful or not applicable, False if an error occurred during the update
-Enable: Enables this display, ie connects it to a supplied target
+```
+#### Enable
+Enables this display, ie connects it to a supplied target
+```yaml
     Args: [int]destinationTargetId The ID of the target to connect to when enabling the display source
     Returns: [boolean] True if successful or not applicable, False if an error occurred during the update
-SetResolution: Set display resolution including a refresh rate
+```
+#### SetResolution 
+Set display resolution including a refresh rate
+```yaml
     Args: 
         [int]width Resolution width in pixels
         [int]height Resolution height in pixels
         [int]refreshRate Refresh rate in frames per second
     Returns: [boolean] True if successful or not applicable, False if an error occurred during the update
-SetResolution: Set display resolution without updating refresh rate
+```
+#### SetResolution
+Set display resolution without updating refresh rate
+```yaml
     Args:
         [int]width Resolution width in pixels
         [int]height Resolution height in pixels
     Returns: [boolean] True if successful or not applicable, False if an error occurred during the update
-SetToRecommendedResolution: Set display resolution to the recommended width and height (refresh rate will not be updated)
+```
+#### SetToRecommendedResolution
+Set display resolution to the recommended width and height (refresh rate will not be updated)
+```yaml
     Args: None
     Returns: [boolean] True if successful or not applicable, False if an error occurred during the update
-EnableHdr: Enable HDR for the display
+```
+#### EnableHdr
+Enable HDR for the display
+```yaml
     Args: None
     Returns: [boolean] True if successful or not applicable, False if an error occurred during the update
-DisableHdr: Disable HDR for the display
+```
+#### DisableHdr
+Disable HDR for the display
+```yaml
     Args: None
     Returns: [boolean] True if successful or not applicable, False if an error occurred during the update
 ```
